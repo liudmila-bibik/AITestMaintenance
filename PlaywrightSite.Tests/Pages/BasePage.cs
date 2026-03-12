@@ -18,8 +18,16 @@ public abstract class BasePage
     {
         return _wait.Until(driver =>
         {
-            var element = driver.FindElement(locator);
-            return element.Displayed ? element : null;
+            var visibleElement = driver
+                .FindElements(locator)
+                .FirstOrDefault(element => element.Displayed);
+
+            return visibleElement;
         })!;
+    }
+
+    protected bool WaitForCondition(Func<IWebDriver, bool> condition)
+    {
+        return _wait.Until(condition);
     }
 }
